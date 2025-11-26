@@ -7,6 +7,8 @@
 :root {
   /* Background Colors */
   --bg-primary-color: #0c0c0c;
+  --bg-fill-color: #d1d565;
+  --bg-food-color: red;
 
   /* Text Color */
   --text-primary-color: #f0f0f0;
@@ -54,7 +56,7 @@ section {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background-color: rgb(10, 10, 83);
+
   gap: var(--space-lg);
 }
 
@@ -75,11 +77,56 @@ section {
   border: 1px solid var(--border-primary-color);
   flex-grow: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 30px);
-  grid-template-rows: repeat(auto-fill, 30px);
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
 }
 .block {
-  width: 30px;
-  height: 30px;
   border: 1px solid var(--border-primary-color);
+  border-radius: 50%;
+}
+
+.fill {
+  background-color: var(--bg-fill-color);
+}
+
+.food {
+  background-color: var(--bg-food-color);
+}
+
+.modal {
+  height: 100vh;
+  width: 100vw;
+  background-color: #35353587;
+  backdrop-filter: blur(4px);
+  position: fixed;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal .start-game,
+.modal .game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+.modal .game-over {
+  display: none;
+}
+.start-game h3 {
+  font-size: var(--space-2xl);
+}
+
+.btn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--border-radius-xl);
+  font-size: medium;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  scale: 1.1;
 }
