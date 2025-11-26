@@ -116,7 +116,8 @@ section {
 .modal .game-over {
   display: none;
 }
-.start-game h3 {
+.start-game h3,
+.game-over h3 {
   font-size: var(--space-2xl);
 }
 
